@@ -85,57 +85,142 @@
     background: var(--wire);
   }
 
-  /* ---- Cord & socket ---- */
+  /* ---- Ceiling, lamp holder & pull cord ---- */
   .socket-rig {
+    position: relative;
+    width: 200px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: -6px;
+    margin-bottom: -23px;
+  }
+
+  .ceiling {
+    position: relative;
+    width: 100%;
+    height: 7px;
+    background: linear-gradient(180deg, #34373d, #1a1b1e);
+    border: 1px solid var(--wire);
+    border-top: none;
+    border-radius: 0 0 3px 3px;
+    box-shadow: 0 6px 14px -6px rgba(0,0,0,0.7);
+  }
+
+  /* small cup where the wire leaves the ceiling */
+  .ceiling::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 26px;
+    height: 7px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #2c2e33, #18191c);
+    border: 1px solid var(--wire);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+  }
+
+  /* twisted fabric wire down to the lamp holder */
+  .wire {
+    width: 4px;
+    height: 24px;
+    margin-top: 6px;
+    border-radius: 1px;
+    background: repeating-linear-gradient(135deg, #565961 0 2px, #202226 2px 4px);
+    box-shadow: 0 0 0 0.5px #0e0f11;
   }
 
   .socket {
-    width: 34px;
-    height: 14px;
-    background: linear-gradient(180deg, #2C2E33, #1A1B1E);
-    border: 1px solid var(--wire);
-    border-bottom: none;
-    border-radius: 2px 2px 0 0;
+    display: block;
+    width: 60px;
+    height: 64px;
+    flex-shrink: 0;
+    margin-top: -2px;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45));
   }
 
+  /* small eyelet where the pull chain hangs from the ceiling */
+  .chain-hook {
+    position: absolute;
+    left: 17px;
+    top: 7px;
+    width: 12px;
+    height: 7px;
+    border: 1.5px solid #7d7a72;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+  }
+
+  /* beaded ball chain */
   .cord {
-    width: 1.5px;
-    height: 30px;
-    background: var(--wire);
+    position: absolute;
+    left: 20px;
+    top: 12px;
+    width: 6px;
+    height: 74px;
     transform-origin: top center;
+    background:
+      radial-gradient(circle at 36% 32%, #efe9da 0 0.6px, #b3ac9b 1.2px, #6c6a63 2.1px, #34363b 2.55px, transparent 2.75px) 50% 0 / 6px 5.5px repeat-y,
+      linear-gradient(#4a4c52, #4a4c52) 50% 0 / 1px 100% no-repeat;
   }
 
   .cord.tug {
-    animation: tug 0.5s ease;
+    animation: tug 0.8s cubic-bezier(0.3, 0.7, 0.4, 1);
   }
 
   @keyframes tug {
-    0% { height: 30px; }
-    30% { height: 42px; }
-    100% { height: 30px; }
+    0%   { height: 74px;  transform: rotate(0deg); }
+    18%  { height: 124px; transform: rotate(0deg); }
+    40%  { height: 66px;  transform: rotate(2.6deg); }
+    60%  { height: 83px;  transform: rotate(-1.6deg); }
+    80%  { height: 72px;  transform: rotate(0.7deg); }
+    100% { height: 74px;  transform: rotate(0deg); }
   }
 
+  /* pull handle at the end of the chain */
   .pull-ring {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    border: 1.5px solid var(--wire);
-    margin-top: -1px;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 14px;
+    height: 24px;
+    margin-top: 5px;
+    transform: translateX(-50%);
+    border-radius: 7px 7px 8px 8px / 6px 6px 12px 12px;
+    background: radial-gradient(ellipse at 34% 28%, #ece6d6 0, #a49d8c 28%, #55575d 68%, #26272b 100%);
+    border: 1px solid #1c1d20;
+    box-shadow: 0 4px 10px -3px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.05);
     cursor: pointer;
-    transition: border-color 0.4s ease;
+    transition: background 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
   }
 
-  .pull-ring.lit { border-color: var(--gold-dim); }
+  /* ring that links the handle to the last bead */
+  .pull-ring::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 7px;
+    height: 9px;
+    transform: translateX(-50%);
+    border: 1.5px solid #8d877a;
+    border-radius: 50%;
+  }
 
-  .pull-ring:focus-visible,
-  .bulb-wrap:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-    border-radius: 4px;
+  /* bigger invisible tap area */
+  .pull-ring::after {
+    content: '';
+    position: absolute;
+    inset: -10px -14px;
+  }
+
+  .pull-ring:hover { border-color: var(--gold-dim); }
+
+  .pull-ring.lit {
+    border-color: var(--gold-dim);
+    background: radial-gradient(ellipse at 34% 28%, #fff0b8 0, #d8a51c 30%, #8a6a17 70%, #3a2d0a 100%);
+    box-shadow: 0 4px 12px -3px rgba(242,183,5,0.5), 0 0 10px rgba(242,183,5,0.25);
   }
 
   /* ---- The bulb ---- */
@@ -225,13 +310,16 @@
   }
   .card {
     width: 100%;
+    display: flex;
+    flex-direction: column;
     background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
     border: 1px solid var(--wire);
     border-radius: 6px;
-    padding: 38px 34px 32px;
+    padding: 24px 40px 28px;
     margin-top: 22px;
     position: relative;
-    min-height: 172px;
+    min-height: 140px;
+    text-align: center;
     box-shadow:
       0 24px 48px -24px rgba(0,0,0,0.55),
       inset 0 1px 0 rgba(255,255,255,0.02);
@@ -246,17 +334,43 @@
     opacity: 0.7;
   }
 
+  /* decorative quote marks in the corners */
+  .card::after {
+    content: '\201C';
+    position: absolute;
+    top: 4px;
+    left: 18px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.16;
+    pointer-events: none;
+  }
+
   .card-label {
     font-size: 10px;
     letter-spacing: 0.28em;
     text-transform: uppercase;
     color: var(--gold);
-    margin-bottom: 16px;
     display: flex;
-    align-items: baseline;
+    align-items: center;
+    justify-content: center;
     gap: 10px;
-    min-height: 12px;
+    min-height: 14px;
   }
+
+  .card-label::before,
+  .card-label::after {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: var(--gold-dim);
+    opacity: 0.6;
+  }
+
+  .card-label:empty::before,
+  .card-label:empty::after { display: none; }
 
   .card-label .n {
     color: var(--ink-dim);
@@ -266,18 +380,23 @@
     font-style: italic;
   }
 
+  /* the quote sits in the middle of the space under the label */
   .idea-text {
-    font-family: 'Fraunces', serif;
+    margin: auto 0;
+    padding-top: 12px;
+    font-family: 'Fraunces', Georgia, serif;
     font-weight: 500;
-    font-size: 27px;
-    line-height: 1.5;
+    font-size: 23px;
+    line-height: 1.4;
     color: var(--ink);
     letter-spacing: 0;
+    text-wrap: balance;
   }
 
   .idea-text .empty-state {
     font-family: 'Space Mono', monospace;
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.6;
     color: var(--ink-dim);
     font-style: italic;
   }
@@ -290,10 +409,13 @@
   /* fade-in per word */
   .idea-text span {
     display: inline-block;
+    margin: 0 0.14em;
     opacity: 0;
     transform: translateY(6px);
     animation: rise 0.4s ease forwards;
   }
+  .idea-text .empty-state { margin: 0; }
+
   @keyframes rise {
     to { opacity: 1; transform: translateY(0); }
   }
@@ -387,17 +509,18 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .cord.tug { animation: none; }
     .idea-text span { animation: none; opacity: 1; transform: none; }
     .bulb-wrap.charging .filament { animation: none; }
   }
 
   @media (max-width: 420px) {
-    .idea-text { font-size: 21px; }
-    .card { padding: 28px 22px 24px; }
+    .idea-text { font-size: 19px; }
+    .card { padding: 22px 22px 26px; min-height: 124px; }
+    .card::after { font-size: 42px; left: 12px; }
     .eyebrow { letter-spacing: 0.18em; text-align: center; justify-content: center; }
     .eyebrow::before, .eyebrow::after { display: none; }
     .eyebrow-text { text-align: center; }
     .eyebrow-sep { display: none; }
     .eyebrow-line2 { display: block; margin-top: 6px; }
   }
-  
