@@ -92,46 +92,16 @@ const pullRing = document.getElementById('pullRing');
 const cord = document.getElementById('cord');
 const powerBtn = document.getElementById('powerBtn');
 
-let sparkCount = Number(localStorage.getItem('sparkCount')) || 0;
+let sparkCount = 0;
 let busy = false;
-let powerOn = localStorage.getItem('powerOn') !== 'false';
-let lastIdea = null;
-
-if (sparkCount > 0) {
-  countEl.textContent = sparkCount + (sparkCount === 1 ? ' spark' : ' sparks');
-}
-
-if (!powerOn) {
-  bulbWrap.classList.add('off');
-  ideaText.innerHTML = '<span class="empty-state">lights off, tap the bulb to switch it back on</span>';
-  pullBtn.disabled = true;
-}
-
-function pickIdea() {
-  let cat = CATS[Math.floor(Math.random() * CATS.length)];
-  let idea = IDEAS[cat][Math.floor(Math.random() * IDEAS[cat].length)];
-
-  // Avoid showing the exact same quote twice in a row when alternatives exist
-  const totalIdeas = CATS.reduce((sum, c) => sum + IDEAS[c].length, 0);
-  if (totalIdeas > 1) {
-    let attempts = 0;
-    while (idea === lastIdea && attempts < 10) {
-      cat = CATS[Math.floor(Math.random() * CATS.length)];
-      idea = IDEAS[cat][Math.floor(Math.random() * IDEAS[cat].length)];
-      attempts += 1;
-    }
-  }
-
-  lastIdea = idea;
-  return { cat, idea };
-}
+let powerOn = true;
 
 function renderWords(text) {
   ideaText.innerHTML = '';
   const words = text.split(' ');
   words.forEach((w, i) => {
     const span = document.createElement('span');
-    span.textContent = w + (i < words.length - 1 ? '\u00A0' : '');
+    span.textContent = w;
     span.style.animationDelay = (i * 0.025) + 's';
     ideaText.appendChild(span);
   });
@@ -156,14 +126,15 @@ function pull() {
     pullRing.classList.add('lit');
     powerBtn.classList.add('is-on');
 
-    const { cat, idea } = pickIdea();
+    const cat = CATS[Math.floor(Math.random() * CATS.length)];
+    const list = IDEAS[cat];
+    const idea = list[Math.floor(Math.random() * list.length)];
 
     cardLabel.innerHTML = cat + ' <span class="n">·</span> <span class="n">' + CAT_LABELS[cat] + '</span>';
     renderWords(idea);
 
     sparkCount += 1;
     countEl.textContent = sparkCount + (sparkCount === 1 ? ' spark' : ' sparks');
-    localStorage.setItem('sparkCount', String(sparkCount));
 
     busy = false;
     pullBtn.disabled = false;
@@ -174,7 +145,6 @@ function toggleBulb() {
   if (busy) return;
 
   powerOn = !powerOn;
-  localStorage.setItem('powerOn', String(powerOn));
 
   if (powerOn) {
     bulbWrap.classList.remove('off');
@@ -185,23 +155,14 @@ function toggleBulb() {
     pullRing.classList.remove('lit');
     powerBtn.classList.remove('is-on');
     cardLabel.textContent = '';
-    ideaText.innerHTML = '<span class="empty-state">lights off, tap the bulb to switch it back on</span>';
+    ideaText.innerHTML = '<span class="empty-state">lights off — tap the bulb to switch it back on</span>';
     pullBtn.disabled = true;
-  }
-}
-
-function handleToggleKey(e) {
-  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-    e.preventDefault();
-    toggleBulb();
   }
 }
 
 pullBtn.addEventListener('click', pull);
 bulbWrap.addEventListener('click', toggleBulb);
-bulbWrap.addEventListener('keydown', handleToggleKey);
 pullRing.addEventListener('click', toggleBulb);
-pullRing.addEventListener('keydown', handleToggleKey);
 powerBtn.addEventListener('click', (e) => {
   e.stopPropagation();
   toggleBulb();
