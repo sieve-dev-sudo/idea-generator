@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <title>Random Quotes</title>
-  <meta name="description" content="Pull the cord on a glowing bulb to reveal a random spark of inspiration: a quote or idea to make, write, build, cook, or start.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130'%3E%3Cpath d='M50 8 C25 8 12 26 12 46 C12 64 22 74 30 82 C36 88 36 92 36 98 L64 98 C64 92 64 88 70 82 C78 74 88 64 88 46 C88 26 75 8 50 8 Z' fill='%23F2B705'/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -16,27 +14,53 @@
   <div class="eyebrow"><span class="eyebrow-text">Random Quotes<span class="eyebrow-sep"> · </span><span class="eyebrow-line2">pull for inspiration</span></span></div>
 
   <div class="socket-rig">
-    <div class="socket"></div>
-    <div class="cord" id="cord"></div>
-    <div class="pull-ring" id="pullRing" role="button" tabindex="0" aria-label="Toggle light"></div>
+    <div class="ceiling"></div>
+    <div class="wire"></div>
+    <svg class="socket" viewBox="0 0 60 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="metalBody" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#121316"/>
+          <stop offset="0.28" stop-color="#3b3e45"/>
+          <stop offset="0.5" stop-color="#2a2c31"/>
+          <stop offset="1" stop-color="#101114"/>
+        </linearGradient>
+        <linearGradient id="metalCollar" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#1a1b1f"/>
+          <stop offset="0.3" stop-color="#4a4d55"/>
+          <stop offset="0.55" stop-color="#2e3036"/>
+          <stop offset="1" stop-color="#15161a"/>
+        </linearGradient>
+      </defs>
+      <path d="M24 0 H36 L38 10 H22 Z" fill="url(#metalBody)" stroke="#3A3D44" stroke-width="1"/>
+      <rect x="15" y="10" width="30" height="34" rx="3" fill="url(#metalBody)" stroke="#3A3D44" stroke-width="1"/>
+      <path d="M15 19 H45 M15 25 H45 M15 31 H45" stroke="#0d0e10" stroke-width="1.4" fill="none"/>
+      <path d="M17 20 H43 M17 26 H43 M17 32 H43" stroke="#5a5e66" stroke-width="0.6" fill="none" opacity="0.7"/>
+      <rect x="11" y="44" width="38" height="9" rx="2" fill="url(#metalCollar)" stroke="#4a4d55" stroke-width="1"/>
+      <path d="M14 53 H46 L43 60 H17 Z" fill="url(#metalCollar)" stroke="#3A3D44" stroke-width="1"/>
+      <path d="M13 48 H47" stroke="#8A6A17" stroke-width="0.8" opacity="0.8"/>
+    </svg>
+    <div class="chain-hook"></div>
+    <div class="cord" id="cord">
+      <div class="pull-ring" id="pullRing"></div>
+    </div>
   </div>
 
-  <div class="bulb-wrap" id="bulbWrap" role="button" tabindex="0" aria-label="Toggle light">
+  <div class="bulb-wrap" id="bulbWrap">
     <div class="socket-glow"></div>
     <svg id="bulb" viewBox="0 0 100 130">
-      <path class="glass" d="M50 8 C25 8 12 26 12 46 C12 64 22 74 30 82 C36 88 36 92 36 98 L64 98 C64 92 64 88 70 82 C78 74 88 64 88 46 C88 26 75 8 50 8 Z"/>
-      <circle class="glow-core" cx="50" cy="48" r="26" fill="url(#glowGrad)"/>
+      <path class="glass" d="M50 122 C25 122 12 104 12 84 C12 66 22 56 30 48 C36 42 36 38 36 32 L64 32 C64 38 64 42 70 48 C78 56 88 66 88 84 C88 104 75 122 50 122 Z"/>
+      <circle class="glow-core" cx="50" cy="82" r="26" fill="url(#glowGrad)"/>
       <defs>
         <radialGradient id="glowGrad">
           <stop offset="0%" stop-color="#F2B705" stop-opacity="0.55"/>
           <stop offset="100%" stop-color="#F2B705" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <path class="filament" d="M40 60 L40 40 L50 52 L60 40 L60 60"/>
-      <line class="glass" x1="38" y1="98" x2="62" y2="98"/>
-      <line class="glass" x1="40" y1="104" x2="60" y2="104"/>
-      <line class="glass" x1="42" y1="110" x2="58" y2="110"/>
-      <path class="glass" d="M42 116 Q50 122 58 116" fill="none"/>
+      <path class="filament" d="M40 90 L40 70 L50 82 L60 70 L60 90"/>
+      <line class="glass" x1="38" y1="32" x2="62" y2="32"/>
+      <line class="glass" x1="40" y1="26" x2="60" y2="26"/>
+      <line class="glass" x1="42" y1="20" x2="58" y2="20"/>
+      <path class="glass" d="M42 14 Q50 8 58 14" fill="none"/>
     </svg>
     <button class="power-btn" id="powerBtn" aria-label="Toggle light" title="Toggle light">
       <svg viewBox="0 0 24 24" width="14" height="14">
@@ -49,8 +73,8 @@
 
   <div class="card">
     <div class="card-label" id="cardLabel"></div>
-    <div class="idea-text" id="ideaText" aria-live="polite">
-      <span class="empty-state">nothing yet, give it a pull</span>
+    <div class="idea-text" id="ideaText">
+      <span class="empty-state">nothing yet — give it a pull</span>
     </div>
   </div>
 
